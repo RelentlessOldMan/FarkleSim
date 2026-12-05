@@ -3,283 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farkle Playbook</title>
+<title>Farkle Strategy Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,800;112,900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* Layout: one reading column like a laminated table card; the rules sit on a raised "card", reference tables below on the bare table. */
+/* Shared look for the FarkleSim and FlipSevenSim strategy guides. Keep identical in both guide.html files. */
+/* Layout: one 760px reading column; the "At the table" rules are the only boxed card. */
 :root {
-  --paper: #e9eef2;
-  --card: #ffffff;
-  --ink: #18232e;
-  --muted: #566778;
-  --line: #cfd8e0;
-  --pip: #b42f27;
-  --good: #23704f;
-  --bad: #a3362c;
-  --bar: #c9d3dc;
-  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --bg: #f6f7f4; --fg: #1c2326; --muted: #5d686c; --line: #d9dedb; --panel: #ffffff;
+  --accent: #1f6f5c; --accent-soft: #dcebe5; --warn: #b5532a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #10171e; --card: #19232d; --ink: #e3eaf0; --muted: #98a9b8; --line: #2c3a47;
-    --pip: #ee6a5e; --good: #5cc497; --bad: #f08a7f; --bar: #2f3e4c; color-scheme: dark;
+    --bg: #14181a; --fg: #e6ebe8; --muted: #9aa6a8; --line: #2a3235; --panel: #1b2124;
+    --accent: #5cc0a3; --accent-soft: #1d3530; --warn: #e98a5f; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #10171e; --card: #19232d; --ink: #e3eaf0; --muted: #98a9b8; --line: #2c3a47;
-  --pip: #ee6a5e; --good: #5cc497; --bad: #f08a7f; --bar: #2f3e4c; color-scheme: dark;
+  --bg: #14181a; --fg: #e6ebe8; --muted: #9aa6a8; --line: #2a3235; --panel: #1b2124;
+  --accent: #5cc0a3; --accent-soft: #1d3530; --warn: #e98a5f; color-scheme: dark;
 }
-
-:root { color-scheme: light }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); }
-.page { max-width: 46rem; margin: 0 auto; padding-inline: 16px; padding-block: 2.5rem 4rem; display: grid; gap: 2.75rem; }
-h1, h2, h3 { font-family: var(--display); font-stretch: 112%; text-wrap: balance; margin: 0; line-height: 1.1; }
-h1 { font-weight: 900; font-size: clamp(2.2rem, 7vw, 3.4rem); letter-spacing: -0.01em; }
-h2 { font-weight: 800; font-size: 1.55rem; }
-h3 { font-weight: 800; font-size: 1.1rem; }
-p { margin: 0; max-width: 65ch; }
-.eyebrow { font: 600 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pip); }
-.lede { color: var(--muted); font-size: 1.05rem; }
-header { display: grid; gap: 0.9rem; }
-.dice-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-
-section { display: grid; gap: 1.1rem; min-width: 0; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem clamp(1rem, 4vw, 1.75rem); display: grid; gap: 1.4rem; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgb(0 0 0 / 0.35); }
-.group { display: grid; gap: 0.8rem; }
-.group-label { font: 600 0.78rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-
-ol.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.95rem; counter-reset: rule; }
-ol.rules li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; align-items: start; counter-increment: rule; }
-ol.rules li::before { content: counter(rule); font: 900 1.05rem/2rem var(--display); font-stretch: 112%; text-align: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--ink); color: var(--card); }
-ol.rules li > div { min-width: 0; display: grid; gap: 0.2rem; }
-.rule-head { font-weight: 600; }
-.rule-text { color: var(--ink); }
-
-.bank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
-.bank > div { border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.6rem; display: grid; gap: 0.45rem; justify-items: center; text-align: center; }
-.bank .dice { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; min-height: 22px; align-items: center; }
-.bank .what { font: 600 0.72rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.bank .num { font: 900 1.45rem/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.bank .num.roll { color: var(--good); font-size: 1.05rem; line-height: 1.38; }
-@media (max-width: 520px) { .bank { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.examples { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
-.examples li { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 0.25rem 0.9rem; align-items: center; }
-@media (max-width: 520px) { .examples li { grid-template-columns: 1fr; } }
-.roll { display: flex; gap: 3px; }
-.note { border-left: 3px solid var(--pip); padding-left: 0.9rem; color: var(--ink); }
-.small { font-size: 0.88rem; color: var(--muted); }
-
-.tablewrap { overflow-x: auto; min-width: 0; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
-th, td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; }
-td.wrap, th.wrap { white-space: normal; min-width: 12rem; }
-thead th { font: 600 0.74rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
-tbody tr.base td { font-weight: 600; }
-td.num, td .num { font-family: var(--mono); }
-.neg { color: var(--bad); }
-.ok { color: var(--good); }
-.dim { color: var(--muted); }
-
-.bars { display: grid; gap: 0.5rem; }
-.bar-row { display: grid; grid-template-columns: 7.2rem 1fr 3.6rem; gap: 0.7rem; align-items: center; }
-.bar-row .label { display: flex; gap: 3px; align-items: center; }
-.track { height: 0.9rem; background: transparent; border-radius: 3px; position: relative; }
-.track::before { content: ""; position: absolute; inset: 0; border-left: 1px solid var(--line); }
-.fill { height: 100%; background: var(--pip); border-radius: 0 3px 3px 0; }
-.fill.alt { background: var(--muted); }
-.bar-row .val { font: 600 0.92rem/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
-.axis { display: grid; grid-template-columns: 7.2rem 1fr 3.6rem; gap: 0.7rem; }
-.axis div:nth-child(2) { display: flex; justify-content: space-between; font: 0.7rem/1 var(--mono); color: var(--muted); }
-@media (max-width: 520px) { .bar-row, .axis { grid-template-columns: 5.6rem 1fr 3.2rem; } }
-
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.5rem; }
-.fact { display: grid; gap: 0.25rem; border-top: 2px solid var(--ink); padding-top: 0.6rem; }
-.fact .big { font: 900 2rem/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
-
-.heat td.num { font-family: var(--mono); }
-.heat td[data-v] { background: color-mix(in srgb, var(--good) calc(var(--v) * 0.55%), transparent); }
-
-footer { color: var(--muted); font-size: 0.85rem; display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding-inline: 16px; padding-block: 40px 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.3rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; margin-top: 2.6rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.1rem; margin-top: 1.6rem; margin-bottom: 0.5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0.6rem 0; }
+.lede { color: var(--muted); font-size: 1.05rem; margin-top: 0.5rem; }
+.eyebrow { font: 600 0.75rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+a { color: var(--accent); }
+code, .num { font-family: var(--mono); font-size: 0.86em; font-variant-numeric: tabular-nums; }
+.table-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-top: 1rem; }
+.table-card ol, .table-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
+.table-card strong { color: var(--accent); }
+.dont { color: var(--warn); font-weight: 600; }
+.scroll { overflow-x: auto; margin: 0.8rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--accent-soft); font-weight: 600; }
+figure { margin: 1rem 0; }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+svg.chart { width: 100%; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick, svg.chart .axis { fill: var(--muted); font: 12px var(--mono); }
+svg.chart .axis { font-family: var(--body); font-size: 13px; }
+svg.chart .lab { fill: var(--fg); font: 600 13px var(--body); }
+svg.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg.chart .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+svg.chart .band { fill: var(--accent-soft); }
+svg.chart .bar1 { fill: var(--accent); }
+svg.chart .bar2 { fill: var(--muted); opacity: 0.45; }
+svg.chart .hit { fill: transparent; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 0.9rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+</style>
+<style>
+/* Farkle-only additions: dice faces, the examples list, the win-chance shading. */
+.roll { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 0.5rem; }
 svg.die { display: block; flex: none; }
+.table-card h3 { margin-top: 1.2rem; }
+.table-card h3:first-child { margin-top: 0; }
+.examples { list-style: none; padding-left: 0 !important; }
+.heat td[data-v] { background: color-mix(in srgb, var(--accent) calc(var(--v) * 0.45%), transparent); }
 </style>
 </head>
 <body>
+<main>
+  <div class="eyebrow">Strategy guide</div>
+  <h1>Farkle Strategy Guide</h1>
+  <p class="lede">Four rules from an exact solver, checked with millions of simulated rolls. They score 577.8 points a turn; perfect play scores 580.9.</p>
 
-<main class="page">
-  <header>
-    <div class="dice-row" aria-hidden="true" data-dice="1 5 2 3 6 4"></div>
-    <span class="eyebrow">Game to 10,000 · no banking under 500</span>
-    <h1>Farkle Playbook</h1>
-    <p class="lede">Four rules worked out by an exact solver and checked with millions of simulated rolls. They score 577.8 points a turn. Perfect play scores 580.9.</p>
-  </header>
-
-  <section aria-labelledby="rules">
-    <h2 id="rules">The four rules</h2>
-    <div class="card">
-      <div class="group">
-        <span class="group-label">What to keep</span>
-        <ol class="rules">
-          <li><div><span class="rule-head">Six dice in hand</span><span class="rule-text">(start of a turn, or hot dice): if your scoring dice add up to <strong>less than 350</strong>, keep just <strong>one</strong> (a 1 if you have one, otherwise a 5) and reroll the other five. On the <strong>first roll of a turn</strong>, the line is <strong>less than 500</strong>.</span></div></li>
-          <li><div><span class="rule-head">Five dice in hand</span><span class="rule-text">Do the same, but only while your turn total is <strong>under 500</strong>.</span></div></li>
-          <li><div><span class="rule-head">Any other time</span><span class="rule-text">Keep every scoring die.</span></div></li>
-        </ol>
-      </div>
-      <div class="group">
-        <span class="group-label">4 · When to bank (count the dice you'd roll next)</span>
-        <div class="bank">
-          <div><div class="dice" data-count="3" data-face="6"></div><span class="what">1–3 dice</span><span class="num">500</span></div>
-          <div><div class="dice" data-count="4" data-face="6"></div><span class="what">4 dice</span><span class="num">1,050</span></div>
-          <div><div class="dice" data-count="5" data-face="6"></div><span class="what">5 dice</span><span class="num">3,100</span></div>
-          <div><div class="dice" data-count="6" data-face="6"></div><span class="what">6 dice</span><span class="num roll">Always roll</span></div>
-        </div>
-      </div>
-      <div class="group">
-        <span class="group-label">Examples</span>
-        <ul class="examples">
-          <li><span class="roll" data-roll="1 5 5 2 3 6"></span><span>Worth 200 on six dice: keep the 1, roll five.</span></li>
-          <li><span class="roll" data-roll="1 2 2 2 4 6"></span><span>Worth 300: keep just the 1. Three 2s aren't worth giving up five dice.</span></li>
-          <li><span class="roll" data-roll="1 3 3 3 4 6"></span><span>First roll, worth 400 (under 500): keep just the 1.</span></li>
-          <li><span class="roll" data-roll="4 4 4 2 3 6"></span><span>After hot dice, worth 400: keep the 4s.</span></li>
-        </ul>
-      </div>
-      <p class="note"><strong>The score doesn't change any of this.</strong> It holds with 2–5 players and near 10,000. When a bank gets you to 10,000, take it.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="good">
-    <span class="eyebrow">Doesn't change the rules</span>
-    <h2 id="good">Also good to know</h2>
-  </section>
-
-  <section aria-labelledby="farkle">
-    <h3 id="farkle">Chance of a Farkle</h3>
-    <p>A Farkle is a roll where nothing scores: no 1s, no 5s, no combination. You lose the turn's points. Here is how often it happens on one roll:</p>
-    <div class="bars" id="farkle-bars"></div>
-    <p class="small">This is why you always roll six dice and bank as soon as you can with three or fewer.</p>
-  </section>
-
-  <section aria-labelledby="zero">
-    <h3 id="zero">Odds of not making 500</h3>
-    <div class="facts">
-      <div class="fact"><span class="big">45%</span><span>of turns score nothing when you play the 4 rules.</span></div>
-      <div class="fact"><span class="big">43%</span><span>is the lowest it can be, even if reaching 500 is all you try to do.</span></div>
-    </div>
-    <div class="tablewrap">
+  <h2>At the table</h2>
+  <div class="table-card">
+    <h3>What to keep</h3>
+    <ol>
+      <li><strong>Six dice in hand</strong> (start of a turn, or hot dice): if your scoring dice add up to less than 350, keep just <strong>one</strong> (a 1 if you have one, otherwise a 5) and reroll the other five. On the first roll of a turn, the line is less than 500.</li>
+      <li><strong>Five dice in hand:</strong> do the same, but only while your turn total is under 500.</li>
+      <li><strong>Any other time:</strong> keep every scoring die.</li>
+    </ol>
+    <h3>4. When to bank (count the dice you'd roll next)</h3>
+    <div class="scroll">
       <table>
-        <thead><tr><th>How you play</th><th>Turns that score nothing</th></tr></thead>
-        <tbody>
-          <tr class="base"><td>The 4 rules</td><td class="num">45.3%</td></tr>
-          <tr><td>Perfect play (most points per turn)</td><td class="num">44.8%</td></tr>
-          <tr><td>Keep everything, bank at 500</td><td class="num">49.1%</td></tr>
-          <tr><td>Roll only to reach 500, then bank</td><td class="num">42.7%</td></tr>
-        </tbody>
+        <thead><tr><th>Dice to roll</th><th class="n">1–3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th></tr></thead>
+        <tbody><tr><td>Bank once the turn is worth</td><td class="n">500</td><td class="n">1,050</td><td class="n">3,100</td><td class="n">always roll</td></tr></tbody>
       </table>
     </div>
-    <p>The 4 rules Farkle slightly more than "just get to 500" because they keep rolling for bigger turns, and 26% of their turns bank 1,000 or more. Best possible chance to reach each total in one turn:</p>
-    <div class="bars" id="reach-bars"></div>
-    <p class="small">The 500 minimum is a big deal: at 300 you'd score on 85% of turns, at 500 on only 57%.</p>
-  </section>
+    <h3>Examples</h3>
+    <ul class="examples">
+      <li><span class="roll" data-roll="1 5 5 2 3 6"></span>Worth 200 on six dice: keep the 1, roll five.</li>
+      <li><span class="roll" data-roll="1 2 2 2 4 6"></span>Worth 300: keep just the 1. Three 2s aren't worth giving up five dice.</li>
+      <li><span class="roll" data-roll="1 3 3 3 4 6"></span>First roll, worth 400 (under 500): keep just the 1.</li>
+      <li><span class="roll" data-roll="4 4 4 2 3 6"></span>After hot dice, worth 400: keep the 4s.</li>
+    </ul>
+    <p><strong>The score doesn't change any of this</strong>, with 2–5 players and near 10,000 too. When a bank gets you to 10,000, take it.</p>
+  </div>
 
-  <section aria-labelledby="money">
-    <h3 id="money">Take the money with 5 or 6 dice?</h3>
-    <p>Rule 4 says to bank 5 dice at 3,100 and always roll 6. Here's what banking earlier costs, in win-% points against a table playing the 4 rules:</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Bank at</th><th>Points / turn</th><th>2 players</th><th>3</th><th>4</th><th>5</th></tr></thead>
-        <tbody>
-          <tr class="base"><td>4 rules (5 dice at 3,100)</td><td class="num">577.8</td><td class="num">49.96%</td><td class="num">33.35%</td><td class="num">24.89%</td><td class="num">19.91%</td></tr>
-          <tr><td>5 dice at 3,000</td><td class="num">577.8</td><td class="num dim">−0.01</td><td class="num dim">−0.01</td><td class="num dim">−0.01</td><td class="num dim">+0.01</td></tr>
-          <tr><td>5 dice at 2,500</td><td class="num">577.6</td><td class="num dim">0.00</td><td class="num dim">−0.07</td><td class="num dim">−0.04</td><td class="num dim">−0.06</td></tr>
-          <tr><td>5 dice at 2,000</td><td class="num">577.1</td><td class="num dim">−0.07</td><td class="num">−0.15</td><td class="num">−0.17</td><td class="num">−0.18</td></tr>
-          <tr><td>5 dice at 1,500</td><td class="num">572.8</td><td class="num neg">−0.8</td><td class="num neg">−1.0</td><td class="num neg">−1.0</td><td class="num neg">−0.9</td></tr>
-          <tr><td>5 or 6 dice at 3,000</td><td class="num">575.4</td><td class="num">−0.25</td><td class="num">−0.37</td><td class="num">−0.34</td><td class="num">−0.40</td></tr>
-          <tr><td>5 or 6 dice at 2,500</td><td class="num">572.4</td><td class="num neg">−0.6</td><td class="num neg">−0.8</td><td class="num neg">−0.8</td><td class="num neg">−0.9</td></tr>
-          <tr><td>5 or 6 dice at 2,000</td><td class="num">569.2</td><td class="num neg">−1.1</td><td class="num neg">−1.4</td><td class="num neg">−1.4</td><td class="num neg">−1.5</td></tr>
-          <tr><td>5 or 6 dice at 1,500</td><td class="num">541.3</td><td class="num neg">−5.9</td><td class="num neg">−6.6</td><td class="num neg">−6.2</td><td class="num neg">−5.8</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>With 5 dice, taking the money anywhere from 2,500 up costs nothing you'd notice. With hot dice, banking does cost you, because six dice Farkle only 2.3% of the time.</p>
-  </section>
+  <h2>Rules modelled</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Combination</th><th class="n">Points</th></tr></thead>
+      <tbody>
+        <tr><td>Single 1 / single 5</td><td class="n">100 / 50</td></tr>
+        <tr><td>Three 1s / three of N</td><td class="n">1,000 / N×100</td></tr>
+        <tr><td>Four / five / six of a kind</td><td class="n">1,000 / 2,000 / 3,000</td></tr>
+        <tr><td>1-2-3-4-5-6 straight</td><td class="n">1,500</td></tr>
+        <tr><td>Three pairs (incl. four of a kind + a pair)</td><td class="n">1,500</td></tr>
+        <tr><td>Two triplets</td><td class="n">2,500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Combinations must come from a single roll. If all six dice score you have hot dice and may roll all six again. A Farkle (a roll where nothing scores) loses the turn's points. House rule: a turn worth less than 500 can't be banked. Games are to 10,000; when someone gets there, everyone else has one last turn to beat the top score.</p>
 
-  <section aria-labelledby="ten">
-    <h3 id="ten">Near 10,000</h3>
-    <p>Every score-based change we tested lost games or made no difference. Win-% points lost by doing otherwise, for 2 / 3 / 4 / 5 players:</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th class="wrap">Situation</th><th class="wrap">Do this</th><th class="wrap">Doing otherwise costs</th></tr></thead>
-        <tbody>
-          <tr><td class="wrap">A bank would get you to 10,000 or more</td><td class="wrap ok">Bank as the rules say. No cushion.</td><td class="wrap">Holding out for 10,500: <span class="neg">−3.1 / −2.5 / −2.1 / −1.8</span>. For 11,000: <span class="neg">−8.2 / −6.3 / −5.1 / −4.2</span></td></tr>
-          <tr><td class="wrap">You're ahead and at 8,000+</td><td class="wrap ok">Play the 4 rules.</td><td class="wrap">Banking early with 4 dice: <span class="dim">about 0</span></td></tr>
-          <tr><td class="wrap">Someone else is ahead and at 8,000+</td><td class="wrap ok">Play the 4 rules. Don't press.</td><td class="wrap">Waiting to make up half the gap: <span class="neg">−0.6 to −0.8</span>. The whole gap: <span class="neg">−2.2 to −2.7</span></td></tr>
-          <tr><td class="wrap">Someone reached 10,000 (your last turn)</td><td class="wrap ok">Keep rolling until you pass them.</td><td class="wrap dim">Anything less loses.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <h2>How much it's worth</h2>
+  <figure>
+    <svg class="chart" viewBox="0 0 600 206" role="img" aria-label="Points per turn by strategy">
+      <line class="grid" x1="170" y1="4" x2="170" y2="182"/><line class="grid" x1="293.3" y1="4" x2="293.3" y2="182"/><line class="grid" x1="416.7" y1="4" x2="416.7" y2="182"/><line class="grid" x1="540" y1="4" x2="540" y2="182"/>
+      <text class="lab" x="162" y="21" text-anchor="end">Perfect play</text><rect class="bar2" x="170" y="8" width="358.2" height="18"/><text class="tick" x="534" y="21">580.9</text>
+      <text class="lab" x="162" y="51" text-anchor="end">The 4 rules</text><rect class="bar1" x="170" y="38" width="356.3" height="18"/><text class="tick" x="532" y="51">577.8</text>
+      <text class="lab" x="162" y="81" text-anchor="end">Keep every scorer</text><rect class="bar2" x="170" y="68" width="324.3" height="18"/><text class="tick" x="500" y="81">525.8</text>
+      <text class="lab" x="162" y="111" text-anchor="end">Always bank at 500</text><rect class="bar2" x="170" y="98" width="302.6" height="18"/><text class="tick" x="479" y="111">490.7</text>
+      <text class="lab" x="162" y="141" text-anchor="end">Keep all, bank 500</text><rect class="bar2" x="170" y="128" width="277.6" height="18"/><text class="tick" x="454" y="141">450.1</text>
+      <text class="lab" x="162" y="171" text-anchor="end">Keep all, bank 1,000</text><rect class="bar2" x="170" y="158" width="246.7" height="18"/><text class="tick" x="423" y="171">400.1</text>
+      <text class="tick" x="170" y="200" text-anchor="middle">0</text><text class="tick" x="293.3" y="200" text-anchor="middle">200</text><text class="tick" x="416.7" y="200" text-anchor="middle">400</text><text class="tick" x="540" y="200" text-anchor="middle">600</text>
+    </svg>
+    <figcaption>Points per turn (exact). "Keep every scorer" banks like the rules but never throws dice back; "Always bank at 500" keeps like the rules but banks as soon as it can.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Strategy</th><th class="n">Points / turn</th><th class="n">vs perfect</th></tr></thead>
+      <tbody>
+        <tr><td>Perfect play (solver)</td><td class="n">580.9</td><td class="n">—</td></tr>
+        <tr class="hl"><td>The 4 rules</td><td class="n">577.8</td><td class="n">−3.1</td></tr>
+        <tr><td>Bank like the rules, keep every scoring die</td><td class="n">525.8</td><td class="n dont">−55.1</td></tr>
+        <tr><td>Keep like the rules, always bank at 500</td><td class="n">490.7</td><td class="n dont">−90.2</td></tr>
+        <tr><td>Keep everything, bank at 500</td><td class="n">450.1</td><td class="n dont">−130.8</td></tr>
+        <tr><td>Keep everything, bank at 1,000</td><td class="n">400.1</td><td class="n dont">−180.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Over whole games the 4 rules win about 73% against "keep everything, bank at 500", and 49.7% against perfect play. The biggest lesson is rule 1: throwing back small scores to roll more dice is worth about 55 points a turn.</p>
 
-  <section aria-labelledby="chances">
-    <h3 id="chances">Your chances by score (two players)</h3>
-    <p>The score changes your chances a lot, even though it doesn't change how to play. Win % at the start of your turn, both players playing to win:</p>
-    <div class="tablewrap">
-      <table class="heat">
-        <thead><tr><th>You ↓ · them →</th><th>0</th><th>2,000</th><th>4,000</th><th>6,000</th><th>8,000</th><th>9,000</th><th>9,500</th><th>9,900</th></tr></thead>
-        <tbody id="heat"></tbody>
-      </table>
-    </div>
-    <div class="facts">
-      <div class="fact"><span class="big">52.8%</span><span>Going first wins this often against an equal player.</span></div>
-      <div class="fact"><span class="big">50.7%</span><span>Perfect score-aware play beats the 4 rules only this often.</span></div>
-    </div>
-  </section>
+  <h2>Also good to know</h2>
+  <p>None of this changes the rules, but it's interesting.</p>
 
-  <section aria-labelledby="good-rules">
-    <h3 id="good-rules">How good the rules are</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Strategy</th><th>Points / turn</th><th>vs perfect</th></tr></thead>
-        <tbody>
-          <tr><td>Perfect play (solver)</td><td class="num">580.9</td><td class="num dim">—</td></tr>
-          <tr class="base"><td>The 4 rules</td><td class="num">577.8</td><td class="num">−3.1</td></tr>
-          <tr><td>Bank like the rules, but keep every scoring die</td><td class="num">525.8</td><td class="num neg">−55.1</td></tr>
-          <tr><td>Keep like the rules, but always bank at 500</td><td class="num">490.7</td><td class="num neg">−90.2</td></tr>
-          <tr><td>Keep everything, bank at 500</td><td class="num">450.1</td><td class="num neg">−130.8</td></tr>
-          <tr><td>Keep everything, bank at 1,000</td><td class="num">400.1</td><td class="num neg">−180.8</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>The 4 rules win about 73% of games against "keep everything, bank at 500". The biggest lesson is rule 1: throwing back small scores to roll more dice is worth about 55 points a turn.</p>
-  </section>
+  <h3>Chance of a Farkle</h3>
+  <figure>
+    <svg class="chart" viewBox="0 0 600 206" role="img" aria-label="Chance of a Farkle on one roll, by number of dice">
+      <line class="grid" x1="90" y1="4" x2="90" y2="182"/><line class="grid" x1="315" y1="4" x2="315" y2="182"/><line class="grid" x1="540" y1="4" x2="540" y2="182"/>
+      <text class="lab" x="82" y="21" text-anchor="end">6 dice</text><rect class="bar1" x="90" y="8" width="10.4" height="18"/><text class="tick" x="106" y="21">2.3%</text>
+      <text class="lab" x="82" y="51" text-anchor="end">5 dice</text><rect class="bar1" x="90" y="38" width="34.7" height="18"/><text class="tick" x="131" y="51">7.7%</text>
+      <text class="lab" x="82" y="81" text-anchor="end">4 dice</text><rect class="bar1" x="90" y="68" width="70.8" height="18"/><text class="tick" x="167" y="81">15.7%</text>
+      <text class="lab" x="82" y="111" text-anchor="end">3 dice</text><rect class="bar1" x="90" y="98" width="125" height="18"/><text class="tick" x="221" y="111">27.8%</text>
+      <text class="lab" x="82" y="141" text-anchor="end">2 dice</text><rect class="bar1" x="90" y="128" width="200" height="18"/><text class="tick" x="296" y="141">44.4%</text>
+      <text class="lab" x="82" y="171" text-anchor="end">1 die</text><rect class="bar1" x="90" y="158" width="300" height="18"/><text class="tick" x="396" y="171">66.7%</text>
+      <text class="tick" x="90" y="200" text-anchor="middle">0%</text><text class="tick" x="315" y="200" text-anchor="middle">50%</text><text class="tick" x="540" y="200" text-anchor="middle">100%</text>
+    </svg>
+    <figcaption>Chance that one roll scores nothing. This is why you always roll six dice and bank as soon as you can with three or fewer.</figcaption>
+  </figure>
 
-  <footer>
-    <p>Scoring used: single 1 = 100, single 5 = 50; three 1s = 1,000; three of N = N×100; four, five, six of a kind = 1,000 / 2,000 / 3,000; straight 1,500; three pairs 1,500; two triplets 2,500. All six dice scoring gives hot dice.</p>
-    <p>Single-turn numbers and two-player chances are exact (dynamic programming). Results for 3–5 players come from 400,000 simulated games per entry, each replayed with the same dice to compare.</p>
-  </footer>
+  <h3>Odds of not making 500</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>How you play</th><th class="n">Turns that score nothing</th><th class="n">Turns banking 1,000+</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>The 4 rules</td><td class="n">45.3%</td><td class="n">26.2%</td></tr>
+        <tr><td>Perfect play (most points per turn)</td><td class="n">44.8%</td><td class="n">26.3%</td></tr>
+        <tr><td>Keep everything, bank at 500</td><td class="n">49.1%</td><td class="n">20.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Even playing only to reach 500, 43% of turns still score nothing. Best possible chance to reach each total in one turn:</p>
+  <figure>
+    <svg class="chart" viewBox="0 0 600 146" role="img" aria-label="Best chance to reach a turn total">
+      <line class="grid" x1="90" y1="4" x2="90" y2="122"/><line class="grid" x1="315" y1="4" x2="315" y2="122"/><line class="grid" x1="540" y1="4" x2="540" y2="122"/>
+      <text class="lab" x="82" y="21" text-anchor="end">300</text><rect class="bar1" x="90" y="8" width="382.5" height="18"/><text class="tick" x="479" y="21">85.0%</text>
+      <text class="lab" x="82" y="51" text-anchor="end">500</text><rect class="bar1" x="90" y="38" width="257.9" height="18"/><text class="tick" x="354" y="51">57.3%</text>
+      <text class="lab" x="82" y="81" text-anchor="end">1,000</text><rect class="bar1" x="90" y="68" width="156.6" height="18"/><text class="tick" x="253" y="81">34.8%</text>
+      <text class="lab" x="82" y="111" text-anchor="end">2,000</text><rect class="bar1" x="90" y="98" width="48.6" height="18"/><text class="tick" x="145" y="111">10.8%</text>
+      <text class="tick" x="90" y="140" text-anchor="middle">0%</text><text class="tick" x="315" y="140" text-anchor="middle">50%</text><text class="tick" x="540" y="140" text-anchor="middle">100%</text>
+    </svg>
+    <figcaption>The 500 minimum is a big deal: at 300 you'd score on 85% of turns, at 500 on only 57%.</figcaption>
+  </figure>
+
+  <h3>Take the money with 5 or 6 dice?</h3>
+  <p>Rule 4 says bank 5 dice at 3,100 and always roll 6. What banking earlier costs, in points of win rate against a table playing the 4 rules (about ±0.1):</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Bank at</th><th class="n">Points / turn</th><th class="n">2p</th><th class="n">3p</th><th class="n">4p</th><th class="n">5p</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>4 rules (5 dice at 3,100)</td><td class="n">577.8</td><td class="n">50.0%</td><td class="n">33.4%</td><td class="n">24.9%</td><td class="n">19.9%</td></tr>
+        <tr><td>5 dice at 3,000</td><td class="n">577.8</td><td class="n">−0.01</td><td class="n">−0.01</td><td class="n">−0.01</td><td class="n">+0.01</td></tr>
+        <tr><td>5 dice at 2,500</td><td class="n">577.6</td><td class="n">0.00</td><td class="n">−0.07</td><td class="n">−0.04</td><td class="n">−0.06</td></tr>
+        <tr><td>5 dice at 2,000</td><td class="n">577.1</td><td class="n">−0.07</td><td class="n">−0.15</td><td class="n">−0.17</td><td class="n">−0.18</td></tr>
+        <tr><td>5 dice at 1,500</td><td class="n">572.8</td><td class="n dont">−0.79</td><td class="n dont">−1.01</td><td class="n dont">−0.95</td><td class="n dont">−0.93</td></tr>
+        <tr><td>5 or 6 dice at 3,000</td><td class="n">575.4</td><td class="n">−0.25</td><td class="n">−0.37</td><td class="n">−0.34</td><td class="n">−0.40</td></tr>
+        <tr><td>5 or 6 dice at 2,500</td><td class="n">572.4</td><td class="n dont">−0.63</td><td class="n dont">−0.84</td><td class="n dont">−0.81</td><td class="n dont">−0.91</td></tr>
+        <tr><td>5 or 6 dice at 2,000</td><td class="n">569.2</td><td class="n dont">−1.11</td><td class="n dont">−1.42</td><td class="n dont">−1.37</td><td class="n dont">−1.49</td></tr>
+        <tr><td>5 or 6 dice at 1,500</td><td class="n">541.3</td><td class="n dont">−5.89</td><td class="n dont">−6.60</td><td class="n dont">−6.20</td><td class="n dont">−5.84</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>With 5 dice, taking the money anywhere from 2,500 up costs nothing you'd notice. With hot dice it does cost you: six dice Farkle only 2.3% of the time.</p>
+
+  <h3>Near 10,000</h3>
+  <p>Every score-based change we tried lost games or made no difference. Points of win rate lost by doing otherwise, 2p / 3p / 4p / 5p:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Situation</th><th>Do this</th><th>Doing otherwise costs</th></tr></thead>
+      <tbody>
+        <tr><td>A bank would reach 10,000</td><td>Bank as the rules say</td><td>Holding out for 10,500: <span class="dont">−3.1 / −2.5 / −2.1 / −1.8</span></td></tr>
+        <tr><td>You lead, at 8,000+</td><td>Play the 4 rules</td><td>Banking early with 4 dice: about 0</td></tr>
+        <tr><td>Someone else leads, at 8,000+</td><td>Play the 4 rules</td><td>Chasing the whole gap: <span class="dont">−2.7 / −2.7 / −2.4 / −2.2</span></td></tr>
+        <tr><td>Someone reached 10,000</td><td>Roll until you pass them</td><td>Anything less loses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Your chances by score (2p)</h3>
+  <p>The score changes your chances a lot, even though it doesn't change how to play. Win % at the start of your turn, both players playing to win:</p>
+  <div class="scroll">
+    <table class="heat">
+      <thead><tr><th>You ↓ · them →</th><th class="n">0</th><th class="n">2,000</th><th class="n">4,000</th><th class="n">6,000</th><th class="n">8,000</th><th class="n">9,000</th><th class="n">9,500</th><th class="n">9,900</th></tr></thead>
+      <tbody id="heat"></tbody>
+    </table>
+  </div>
+  <p>Going first wins 52.8% between equal players. Perfect score-aware play beats the 4 rules only 50.7% of the time.</p>
+
+  <h2>How it was measured</h2>
+  <ul>
+    <li><strong>Exact:</strong> points per turn, Farkle and reach odds, and every 2p win chance come from dynamic programming over every turn total and dice count (and every pair of scores for 2p), with no randomness.</li>
+    <li><strong>Simulated:</strong> the 3p–5p results and the take-the-money table use 400,000 games per entry. Each game is played twice with the same dice, once with the changed rule in one seat and once with the 4 rules, and the seat rotates. ± is 1 standard error.</li>
+    <li><strong>Checked:</strong> the simulator matches the exact 2p result (48.80% ±0.04 against 48.685%), and simulated turns match the exact points per turn.</li>
+    <li>Raw numbers: <code>results/solve_min500.csv</code>, <code>compare_min500.csv</code>, <code>endgame_min500.csv</code>, <code>mp_min500.csv</code>, <code>bankat_min500.csv</code> and the <code>*_log.txt</code> files. Reproduce with <code>dotnet run -c Release -- prove</code> (or <code>endgame</code>, <code>mp</code>, <code>bankat</code>, <code>reach</code>).</li>
+  </ul>
+
+  <footer>Simulated with FarkleSim (C# .NET 10), December 2026.</footer>
 </main>
 
 <script>
 const PIPS = { 1: [[1,1]], 2: [[0,0],[2,2]], 3: [[0,0],[1,1],[2,2]], 4: [[0,0],[2,0],[0,2],[2,2]], 5: [[0,0],[2,0],[1,1],[0,2],[2,2]], 6: [[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]] };
 function die(face, size) {
-  const c = PIPS[face].map(([x, y]) => `<circle cx="${5.5 + x * 6.5}" cy="${5.5 + y * 6.5}" r="1.75" fill="${face === 1 || face === 5 ? 'var(--pip)' : 'var(--ink)'}"/>`).join('');
-  return `<svg class="die" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>${c}</svg>`;
+  const c = PIPS[face].map(([x, y]) => `<circle cx="${5.5 + x * 6.5}" cy="${5.5 + y * 6.5}" r="1.75" fill="${face === 1 || face === 5 ? 'var(--accent)' : 'var(--fg)'}"/>`).join('');
+  return `<svg class="die" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/>${c}</svg>`;
 }
-document.querySelectorAll('[data-dice]').forEach(el => el.innerHTML = el.dataset.dice.split(' ').map(f => die(+f, 34)).join(''));
 document.querySelectorAll('[data-roll]').forEach(el => { el.innerHTML = el.dataset.roll.split(' ').map(f => die(+f, 22)).join(''); el.setAttribute('aria-label', 'Roll ' + el.dataset.roll); el.setAttribute('role', 'img'); });
-document.querySelectorAll('[data-count]').forEach(el => el.innerHTML = Array.from({ length: +el.dataset.count }, (_, i) => die((i % 6) + 1, 16)).join(''));
-
-function bars(id, rows, alt) {
-  const el = document.getElementById(id);
-  el.innerHTML = rows.map(([label, v]) => `<div class="bar-row"><span class="label">${label}</span><div class="track"><div class="fill${alt ? ' alt' : ''}" style="width:${v}%"></div></div><span class="val">${v.toFixed(1)}%</span></div>`).join('')
-    + `<div class="axis" aria-hidden="true"><div></div><div><span>0%</span><span>50%</span><span>100%</span></div><div></div></div>`;
-}
-bars('farkle-bars', [[6, 2.31], [5, 7.72], [4, 15.74], [3, 27.78], [2, 44.44], [1, 66.67]].map(([n, v]) => [`${n} ${n === 1 ? 'die' : 'dice'}`, v]));
-bars('reach-bars', [['300', 85.0], ['500', 57.3], ['1,000', 34.8], ['2,000', 10.8]], true);
 
 // Two-player win % at the start of your turn (exact solver, endgame mode).
 const heat = [
@@ -293,7 +271,7 @@ const heat = [
   ['9,900', [100, 100, 100, 98, 89, 77, 68, 56]],
 ];
 document.getElementById('heat').innerHTML = heat.map(([me, vs]) =>
-  `<tr><td>${me}</td>${vs.map(v => `<td class="num" data-v style="--v:${v}">${v}</td>`).join('')}</tr>`).join('');
+  `<tr><td>${me}</td>${vs.map(v => `<td class="n" data-v style="--v:${v}">${v}</td>`).join('')}</tr>`).join('');
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 **Finds the best way to play Farkle, proves it with exact math and millions of simulated games, and boils it down to four rules you can remember.**
 The results come from dynamic programming (exact) and are checked by rolling simulated dice.
 The four rules score 577.8 points a turn against 580.9 for perfect play.
-[`guide.html`](guide.html) puts the rules and the odds tables on one page (download it and open it in a browser).
+[`guide.html`](guide.html) is the strategy guide: the rules and the odds tables on one page (download it and open it in a browser).
 
 ## Rules modelled
 
@@ -250,7 +250,7 @@ take 3–5 min each on one core (faster on all cores). CPU only, under 1 GB of m
 |---|---|
 | `Game.cs` | Scoring, every legal keep, strategies (simple rules, folk, ChatGPT), xoshiro RNG, dice simulation |
 | `Solver.cs` | Exact solver (backward induction over turn total × dice left), and exact scoring of any strategy |
-| `guide.html` | One-page playbook: the 4 rules plus the odds tables (open it in a browser) |
+| `guide.html` | Strategy guide: the 4 rules plus the odds tables (open it in a browser) |
 | `Multi.cs` | Games for 2–5 players, score-based rule changes, paired comparison |
 | `Endgame.cs` | Exact two-player win-chance solver, exact match scoring, score-based rule family |
 | `Program.cs` | The modes above |
