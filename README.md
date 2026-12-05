@@ -5,6 +5,8 @@ The results come from dynamic programming (exact) and are checked by rolling sim
 The four rules score 577.8 points a turn against 580.9 for perfect play.
 [`guide.html`](guide.html) is the strategy guide: the rules and the odds tables on one page (download it and open it in a browser).
 
+![The Farkle strategy guide](docs/screenshot.png)
+
 ## Rules modelled
 
 The common modern scoring (most boxed sets):
