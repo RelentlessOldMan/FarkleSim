@@ -1,0 +1,4 @@
+a,b,winRateA,se
+"simple rules","optimal (solver)",0.4950,0.0025
+"optimal (solver)","folk: keep everything, bank at 300",0.7174,0.0023
+"simple rules","folk: keep everything, bank at 300",0.7080,0.0023

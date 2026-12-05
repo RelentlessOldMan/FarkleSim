@@ -1,0 +1,60 @@
+House rule: a turn worth less than 500 can't be banked.
+Solved every score pair in 79.1s
+  close 99999 big   500 | chase 99999 x0.00 x0.00  ->  50.000%  (0.1s)
+  close  7000 big   500 | chase 99999 x0.00 x0.00  ->  48.685%  (0.1s)
+  close  8000 big   500 | chase 99999 x0.00 x0.00  ->  49.250%  (0.1s)
+  close  8500 big   500 | chase 99999 x0.00 x0.00  ->  49.516%  (0.1s)
+  close  9000 big   500 | chase 99999 x0.00 x0.00  ->  49.713%  (0.1s)
+  close  9500 big   500 | chase 99999 x0.00 x0.00  ->  49.902%  (0.1s)
+  close 99999 big  1000 | chase 99999 x0.00 x0.00  ->  50.000%  (0.1s)
+  close 99999 big  1500 | chase 99999 x0.00 x0.00  ->  50.000%  (0.1s)
+  close 99999 big  2000 | chase 99999 x0.00 x0.00  ->  50.000%  (0.1s)
+  close 99999 big   500 | chase  6000 x0.75 x0.00  ->  50.000%  (0.6s)
+  close 99999 big   500 | chase  7000 x0.75 x0.00  ->  50.002%  (0.5s)
+    new best 50.002%
+  close 99999 big   500 | chase  8000 x0.75 x0.00  ->  50.002%  (0.4s)
+    new best 50.002%
+  close 99999 big   500 | chase  8500 x0.75 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  9000 x0.75 x0.00  ->  50.002%  (0.3s)
+  close 99999 big   500 | chase  9500 x0.75 x0.00  ->  50.001%  (0.2s)
+  close 99999 big   500 | chase 99999 x0.75 x0.00  ->  50.000%  (0.1s)
+  close 99999 big   500 | chase  8000 x0.00 x0.00  ->  50.000%  (0.1s)
+  close 99999 big   500 | chase  8000 x0.50 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.60 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.90 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  8000 x1.00 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.75 x0.75  ->  49.015%  (0.3s)
+  close 99999 big   500 | chase  8000 x0.75 x1.00  ->  49.282%  (0.3s)
+  close 99999 big   500 | chase  8000 x0.75 x1.25  ->  49.446%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.75 x1.50  ->  49.568%  (0.5s)
+  close  7000 big   500 | chase  8000 x0.75 x0.00  ->  48.687%  (0.5s)
+  close  8000 big   500 | chase  8000 x0.75 x0.00  ->  49.252%  (0.5s)
+  close  8500 big   500 | chase  8000 x0.75 x0.00  ->  49.519%  (0.4s)
+  close  9000 big   500 | chase  8000 x0.75 x0.00  ->  49.715%  (0.5s)
+  close  9500 big   500 | chase  8000 x0.75 x0.00  ->  49.905%  (0.5s)
+  close 99999 big  1000 | chase  8000 x0.75 x0.00  ->  50.002%  (0.5s)
+  close 99999 big  1500 | chase  8000 x0.75 x0.00  ->  50.002%  (0.5s)
+  close 99999 big  2000 | chase  8000 x0.75 x0.00  ->  50.002%  (0.5s)
+  close 99999 big   500 | chase  6000 x0.75 x0.00  ->  50.000%  (0.6s)
+  close 99999 big   500 | chase  7000 x0.75 x0.00  ->  50.002%  (0.5s)
+  close 99999 big   500 | chase  8500 x0.75 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  9000 x0.75 x0.00  ->  50.002%  (0.3s)
+  close 99999 big   500 | chase  9500 x0.75 x0.00  ->  50.001%  (0.2s)
+  close 99999 big   500 | chase 99999 x0.75 x0.00  ->  50.000%  (0.1s)
+  close 99999 big   500 | chase  8000 x0.00 x0.00  ->  50.000%  (0.1s)
+  close 99999 big   500 | chase  8000 x0.50 x0.00  ->  50.002%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.60 x0.00  ->  50.002%  (0.5s)
+  close 99999 big   500 | chase  8000 x0.90 x0.00  ->  50.002%  (0.5s)
+  close 99999 big   500 | chase  8000 x1.00 x0.00  ->  50.002%  (0.5s)
+  close 99999 big   500 | chase  8000 x0.75 x0.75  ->  49.015%  (0.3s)
+  close 99999 big   500 | chase  8000 x0.75 x1.00  ->  49.282%  (0.3s)
+  close 99999 big   500 | chase  8000 x0.75 x1.25  ->  49.446%  (0.4s)
+  close 99999 big   500 | chase  8000 x0.75 x1.50  ->  49.568%  (0.5s)
+
+=== Best simple endgame rules =============================================
+  close 99999 big 500 | chase 8000 x0.75 x0.00
+  endgame rules            beats simple rules             50.002%
+  play to win (solver)     beats endgame rules            50.731%
+  play to win (solver)     beats simple rules             50.734%
+
+Done in 115.9s

@@ -1,0 +1,7 @@
+House rule: a turn worth less than 500 can't be banked.
+solve (cap 30000): 0.01s  optimal=580.9003
+exact evaluation of the simple rules: 0.00s  577.7832
+4M simulated turns (all cores): 0.08s  mean=577.45
+400k games to 10,000 (all cores): 0.98s  simple wins 49.5%
+
+Done in 1.1s

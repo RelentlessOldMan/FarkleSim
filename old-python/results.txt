@@ -1,0 +1,42 @@
+House rule: a turn worth less than 500 can't be banked.
+
+=== 1. Optimal single-turn play (exact dynamic programming) ===============
+Expected points per turn, playing perfectly: 580.90
+(cap check: solving with cap 50,000 gives 580.9003)
+
+Bank as soon as your turn total reaches:
+  1 dice left to roll:    500
+  2 dice left to roll:    500
+  3 dice left to roll:    500
+  4 dice left to roll:   1050
+  5 dice left to roll:   3100
+  6 dice left to roll:  18400
+
+=== 2. Simple rules vs optimal (exact expected points per turn) ===========
+  strategy                                                    pts/turn  vs optimal
+  optimal (solver)                                              580.90        0.00
+  simple rules                                                  577.78       -3.12
+  ablation: simple banking, but keep every scoring die          525.77      -55.13
+  ablation: simple keeping, but always bank at 500              490.71      -90.19
+  ablation: rule 2 off (6-dice throwback only)                  568.20      -12.70
+  ablation: rule 2 without the 500 limit                        573.99       -6.91
+  folk: keep everything, bank at 500                            450.09     -130.81
+  folk: keep everything, bank at 1000                           400.11     -180.79
+  folk: keep everything, bank at 1000 or with < 3 dice          477.79     -103.11
+
+=== 3. Real dice: 400,000 simulated turns per strategy ====================
+  strategy                                                   simulated  +/- 2se    exact
+  optimal (solver)                                              580.01     2.22   580.90
+  simple rules                                                  575.30     2.23   577.78
+  folk: keep everything, bank at 500                            448.18     1.69   450.09
+  (all three strategies roll from the same random stream, so they tend to drift together)
+
+=== 4. Head-to-head games to 10,000 (40,000 games each, seats alternate) ==
+  simple rules       beats optimal (solver)                        49.7%  (+/- 0.5)
+  optimal (solver)   beats folk: keep everything, bank at 500      73.6%  (+/- 0.4)
+  simple rules       beats folk: keep everything, bank at 500      72.8%  (+/- 0.4)
+
+=== 5. Same simple rules under the older 'classic' scoring (doubling, straight 1000) 
+  optimal 516.97   simple rules 514.68   (-2.29)
+
+Done in 115s

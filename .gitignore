@@ -1,0 +1,13 @@
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# .NET
+bin/
+obj/
+
+# Python
+__pycache__/
+*.py[cod]

@@ -1,0 +1,15 @@
+House rule: a turn worth less than 500 can't be banked.
+One player banks earlier with big hands; everyone else plays the 4 rules. 400,000 paired games per cell.
+                           points/turn         2 players         3 players         4 players         5 players
+4 rules (5 dice at 3100)        577.78    49.96% (+0.00)    33.35% (+0.00)    24.89% (+0.00)    19.91% (+0.00)
+5 dice: bank at 3000            577.78    49.95% (-0.01)    33.34% (-0.01)    24.88% (-0.01)    19.92% (+0.01)
+5 dice: bank at 2500            577.61    49.96% (+0.00)    33.28% (-0.07)    24.85% (-0.04)    19.85% (-0.06)
+5 dice: bank at 2000            577.13    49.89% (-0.07)    33.20% (-0.15)    24.72% (-0.17)    19.74% (-0.18)
+5 dice: bank at 1500            572.75    49.17% (-0.79)    32.34% (-1.01)    23.94% (-0.95)    18.98% (-0.93)
+5-6 dice: bank at 3000          575.36    49.71% (-0.25)    32.98% (-0.37)    24.55% (-0.34)    19.51% (-0.40)
+5-6 dice: bank at 2500          572.44    49.34% (-0.63)    32.51% (-0.84)    24.08% (-0.81)    19.00% (-0.91)
+5-6 dice: bank at 2000          569.22    48.86% (-1.11)    31.92% (-1.42)    23.52% (-1.37)    18.43% (-1.49)
+5-6 dice: bank at 1500          541.27    44.07% (-5.89)    26.75% (-6.60)    18.69% (-6.20)    14.07% (-5.84)
+(in brackets: win-% points versus playing the 4 rules in that seat; about +-0.1 at this many games)
+
+Done in 167.4s

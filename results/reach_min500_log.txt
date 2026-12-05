@@ -1,0 +1,10 @@
+House rule: a turn worth less than 500 can't be banked.
+  simple rules                 turn ends in a Farkle (nothing banked): 45.3%   banks 1000+: 26.2%
+  optimal (solver)             turn ends in a Farkle (nothing banked): 44.8%   banks 1000+: 26.3%
+  folk: keep everything, bank at 500 turn ends in a Farkle (nothing banked): 49.1%   banks 1000+: 20.3%
+  best possible chance to reach   300 in one turn: 85.0%  (so at least 15.0% of turns can't)
+  best possible chance to reach   500 in one turn: 57.3%  (so at least 42.7% of turns can't)
+  best possible chance to reach  1000 in one turn: 34.8%  (so at least 65.2% of turns can't)
+  best possible chance to reach  2000 in one turn: 10.8%  (so at least 89.2% of turns can't)
+
+Done in 0.1s

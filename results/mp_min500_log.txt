@@ -1,0 +1,72 @@
+House rule: a turn worth less than 500 can't be banked.
+Check against the exact 2-player result for "close at 7,000" (48.685%, last turns played perfectly there): 48.80% +- 0.04
+
+=== Banking earlier with 5 dice (rule 4 says 3100): points per turn, and win-% points in 4-player games 
+  5 dice: bank at 1500   572.75 points per turn   4 players: -0.92 +- 0.06
+  5 dice: bank at 2000   577.13 points per turn   4 players: -0.12 +- 0.04
+  5 dice: bank at 2500   577.61 points per turn   4 players: -0.03 +- 0.02
+  5 dice: bank at 3000   577.78 points per turn   4 players: +0.01 +- 0.01
+  5 dice: bank at 3100   577.78 points per turn   4 players: +0.00 +- 0.00
+  5 dice: bank at 4000   577.74 points per turn   4 players: +0.00 +- 0.02
+
+=== 2 players (fair share 50.0%), 400,000 paired games per rule ===========
+  cross 10,000 by 250+                       wins 48.64%   -1.33 +- 0.03 points
+  cross 10,000 by 500+                       wins 46.84%   -3.12 +- 0.04 points
+  cross 10,000 by 1000+                      wins 41.79%   -8.17 +- 0.05 points
+  cross 10,000 by 1500+                      wins 36.48%   -13.49 +- 0.06 points
+  cross 10,000 by 2000+                      wins 31.39%   -18.58 +- 0.07 points
+  cross 10,000 by 3000+                      wins 24.71%   -25.26 +- 0.07 points
+  leading at 8000+: bank 1-4 dice at the min wins 49.94%   -0.02 +- 0.01 points
+  leading at 9000+: bank 1-4 dice at the min wins 49.96%   -0.00 +- 0.01 points
+  leading at 9500+: bank 1-4 dice at the min wins 49.97%   +0.00 +- 0.01 points
+  leader at 8000+: 1-4 dice, turn >= 0.5 x gap wins 49.27%   -0.70 +- 0.03 points
+  leader at 8000+: 1-4 dice, turn >= 1 x gap wins 47.29%   -2.68 +- 0.04 points
+  leader at 9000+: 1-4 dice, turn >= 0.5 x gap wins 49.68%   -0.28 +- 0.02 points
+  leader at 9000+: 1-4 dice, turn >= 1 x gap wins 48.71%   -1.25 +- 0.03 points
+
+=== 3 players (fair share 33.3%), 400,000 paired games per rule ===========
+  cross 10,000 by 250+                       wins 32.26%   -1.05 +- 0.03 points
+  cross 10,000 by 500+                       wins 30.80%   -2.51 +- 0.04 points
+  cross 10,000 by 1000+                      wins 26.99%   -6.32 +- 0.05 points
+  cross 10,000 by 1500+                      wins 23.27%   -10.04 +- 0.06 points
+  cross 10,000 by 2000+                      wins 20.06%   -13.25 +- 0.06 points
+  cross 10,000 by 3000+                      wins 16.29%   -17.02 +- 0.06 points
+  leading at 8000+: bank 1-4 dice at the min wins 33.29%   -0.02 +- 0.01 points
+  leading at 9000+: bank 1-4 dice at the min wins 33.30%   -0.01 +- 0.01 points
+  leading at 9500+: bank 1-4 dice at the min wins 33.31%   +0.00 +- 0.00 points
+  leader at 8000+: 1-4 dice, turn >= 0.5 x gap wins 32.47%   -0.84 +- 0.04 points
+  leader at 8000+: 1-4 dice, turn >= 1 x gap wins 30.57%   -2.73 +- 0.04 points
+  leader at 9000+: 1-4 dice, turn >= 0.5 x gap wins 32.97%   -0.34 +- 0.03 points
+  leader at 9000+: 1-4 dice, turn >= 1 x gap wins 32.02%   -1.29 +- 0.03 points
+
+=== 4 players (fair share 25.0%), 400,000 paired games per rule ===========
+  cross 10,000 by 250+                       wins 24.08%   -0.90 +- 0.02 points
+  cross 10,000 by 500+                       wins 22.92%   -2.06 +- 0.03 points
+  cross 10,000 by 1000+                      wins 19.92%   -5.06 +- 0.04 points
+  cross 10,000 by 1500+                      wins 17.14%   -7.84 +- 0.05 points
+  cross 10,000 by 2000+                      wins 14.82%   -10.16 +- 0.05 points
+  cross 10,000 by 3000+                      wins 12.13%   -12.85 +- 0.06 points
+  leading at 8000+: bank 1-4 dice at the min wins 24.97%   -0.01 +- 0.01 points
+  leading at 9000+: bank 1-4 dice at the min wins 24.97%   -0.00 +- 0.01 points
+  leading at 9500+: bank 1-4 dice at the min wins 24.98%   +0.00 +- 0.00 points
+  leader at 8000+: 1-4 dice, turn >= 0.5 x gap wins 24.29%   -0.68 +- 0.03 points
+  leader at 8000+: 1-4 dice, turn >= 1 x gap wins 22.56%   -2.42 +- 0.04 points
+  leader at 9000+: 1-4 dice, turn >= 0.5 x gap wins 24.74%   -0.24 +- 0.02 points
+  leader at 9000+: 1-4 dice, turn >= 1 x gap wins 23.84%   -1.13 +- 0.03 points
+
+=== 5 players (fair share 20.0%), 400,000 paired games per rule ===========
+  cross 10,000 by 250+                       wins 19.26%   -0.79 +- 0.02 points
+  cross 10,000 by 500+                       wins 18.28%   -1.77 +- 0.03 points
+  cross 10,000 by 1000+                      wins 15.85%   -4.20 +- 0.04 points
+  cross 10,000 by 1500+                      wins 13.66%   -6.39 +- 0.05 points
+  cross 10,000 by 2000+                      wins 11.87%   -8.18 +- 0.05 points
+  cross 10,000 by 3000+                      wins 9.88%   -10.17 +- 0.05 points
+  leading at 8000+: bank 1-4 dice at the min wins 20.04%   -0.01 +- 0.01 points
+  leading at 9000+: bank 1-4 dice at the min wins 20.04%   -0.01 +- 0.01 points
+  leading at 9500+: bank 1-4 dice at the min wins 20.04%   -0.01 +- 0.00 points
+  leader at 8000+: 1-4 dice, turn >= 0.5 x gap wins 19.44%   -0.61 +- 0.03 points
+  leader at 8000+: 1-4 dice, turn >= 1 x gap wins 17.84%   -2.21 +- 0.04 points
+  leader at 9000+: 1-4 dice, turn >= 0.5 x gap wins 19.84%   -0.21 +- 0.02 points
+  leader at 9000+: 1-4 dice, turn >= 1 x gap wins 19.00%   -1.04 +- 0.03 points
+
+Done in 280.7s

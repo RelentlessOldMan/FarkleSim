@@ -1,0 +1,24 @@
+House rule: a turn worth less than 500 can't be banked.
+ok   singles
+ok   three of a kind
+ok   three 1s + a 1 beats a flat 1000 for four of a kind
+ok   four/five/six of a kind
+ok   six-dice specials
+ok   every kept die must score
+ok   chance of a Farkle with 1 dice = 0.666667
+ok   chance of a Farkle with 2 dice = 0.444444
+ok   chance of a Farkle with 3 dice = 0.277778
+ok   chance of a Farkle with 4 dice = 0.157407
+ok   chance of a Farkle with 5 dice = 0.077160
+ok   chance of a Farkle with 6 dice = 0.023148
+ok   min 0: evaluating the optimal policy gives the solver's value (601.5587)
+ok   min 0: simple rules do not beat optimal
+ok   min 0: more points never hurt (every state)
+ok   min 0: 400k simulated turns 602.10 +/- 1.95 match
+ok   min 500: evaluating the optimal policy gives the solver's value (580.9003)
+ok   min 500: simple rules do not beat optimal
+ok   min 500: more points never hurt (every state)
+ok   min 500: 400k simulated turns 581.34 +/- 2.22 match
+ok   cap 30,000 and 50,000 agree (580.9003 vs 580.9003)
+
+Done in 0.2s

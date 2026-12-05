@@ -1,0 +1,12 @@
+House rule: a turn worth less than 500 can't be banked.
+Solved every score pair in 141.0s
+First player wins 52.77% when both play to win
+(cap check: letting a turn run 9,000 past the target instead of 6,000 gives 52.7672%)
+
+=== Head to head, exact (seats alternate) =================================
+  play to win (solver)     beats play to win (solver)     50.00%
+  play to win (solver)     beats optimal (solver)         50.23%
+  play to win (solver)     beats simple rules             50.73%
+  simple rules             beats optimal (solver)         49.49%
+
+Done in 626.7s

@@ -1,0 +1,4 @@
+strategy,simulated,se,exact
+"optimal (solver)",602.5379,0.9781,601.5587
+"simple rules",598.5733,0.9783,598.4436
+"folk: keep everything, bank at 300",492.9241,0.7011,493.2621

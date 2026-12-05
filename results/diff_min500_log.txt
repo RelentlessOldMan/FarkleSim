@@ -1,0 +1,30 @@
+House rule: a turn worth less than 500 can't be banked.
+Perfect play 580.90 pts/turn. Summed cost of every difference: 3.12
+
+KEEP differences (rolling n dice; 'scoring' = every scoring die)  -- per 1000 turns: how often, points lost
+  6 dice, scoring 1 1 5        rules keep 1          perfect keeps 1 1 5      turn total 1100-21000      8.4x    434.3 pts
+  4 dice, scoring 1 5          rules keep 1 5        perfect keeps 1          turn total       200     35.2x    411.2 pts
+  6 dice, scoring 4 4 4 5      rules keep 5          perfect keeps 4 4 4      turn total         0     11.6x    408.3 pts
+  5 dice, scoring 1 1 5 5      rules keep 1          perfect keeps 1 1 5 5    turn total    50-450     10.0x    362.3 pts
+  6 dice, scoring 1 1 5 5      rules keep 1          perfect keeps 1 1 5 5    turn total 600-21000      3.1x    268.4 pts
+  5 dice, scoring 2 2 2 5      rules keep 5          perfect keeps 2 2 2 5    turn total    50-450      5.0x    199.3 pts
+  5 dice, scoring 1 2 2 2      rules keep 1          perfect keeps 1 2 2 2    turn total    50-450      5.0x    181.1 pts
+  6 dice, scoring 1 2 2 2      rules keep 1          perfect keeps 1 2 2 2    turn total 600-21000      1.6x    134.2 pts
+  6 dice, scoring 1 5 5        rules keep 1          perfect keeps 1 5 5      turn total 1700-21000      2.3x    133.9 pts
+  6 dice, scoring 2 2 2 5      rules keep 5          perfect keeps 2 2 2 5    turn total 650-21000      1.5x    127.9 pts
+  6 dice, scoring 1 1          rules keep 1          perfect keeps 1 1        turn total 1700-21000      1.6x     93.7 pts
+  6 dice, scoring 2 2 2 5 5    rules keep 5          perfect keeps 2 2 2 5 5  turn total 300-21000      1.0x     80.7 pts
+  5 dice, scoring 1 5          rules keep 1 5        perfect keeps 1          turn total   500-600      8.1x     76.4 pts
+  5 dice, scoring 5 5          rules keep 5 5        perfect keeps 5          turn total   500-650      4.7x     72.0 pts
+  6 dice, scoring 1 5          rules keep 1          perfect keeps 1 5        turn total 2350-21000      2.0x     64.3 pts
+  6 dice, scoring 5 5          rules keep 5          perfect keeps 5 5        turn total 2400-21000      0.9x     27.6 pts
+  5 dice, scoring 1 1 5        rules keep 1          perfect keeps 1 1 5      turn total   350-450      0.3x     24.3 pts
+  5 dice, scoring 1 1          rules keep 1          perfect keeps 1 1        turn total   350-450      0.4x      9.4 pts
+  5 dice, scoring 1 5 5        rules keep 1          perfect keeps 1 5 5      turn total   350-450      0.3x      7.5 pts
+  ... 19 keep patterns, 3117.1 pts per 1000 turns in all
+
+BANK differences (n = dice you'd roll next)
+  6 dice: rules roll, perfect play banks   at 18400-24000      0.0x      0.0 pts
+  0.0 pts per 1000 turns in all
+
+Done in 0.2s

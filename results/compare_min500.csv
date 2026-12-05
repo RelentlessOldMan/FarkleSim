@@ -1,0 +1,15 @@
+strategy,ptsPerTurn,vsOptimal
+"optimal (solver)",580.9003,0.0000
+"simple rules",577.7832,-3.1171
+"ablation: simple banking, but keep every scoring die",525.7674,-55.1330
+"ablation: simple keeping, but always bank at 500",490.7141,-90.1863
+"ablation: rule 2 off (6-dice throwback only)",568.1969,-12.7034
+"ablation: rule 2 without the 500 limit",573.9892,-6.9111
+"folk: keep everything, bank at 500",450.0924,-130.8079
+"folk: keep everything, bank at 1000",400.1129,-180.7874
+"folk: keep everything, bank at 1000 or with < 3 dice",477.7867,-103.1136
+"ChatGPT (its banking + its keep advice)",566.3910,-14.5093
+"ChatGPT banking numbers + our keep rules",577.7580,-3.1423
+"our banking numbers + ChatGPT keep advice",566.8555,-14.0449
+"classic scoring: optimal",516.9704,0
+"classic scoring: simple rules",514.6826,-2.2878
